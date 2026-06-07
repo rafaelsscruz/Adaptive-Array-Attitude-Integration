@@ -1,0 +1,763 @@
+options:
+  parameters:
+    author: ''
+    catch_exceptions: 'True'
+    category: '[GRC Hier Blocks]'
+    cmake_opt: ''
+    comment: ''
+    copyright: ''
+    description: ''
+    gen_cmake: 'On'
+    gen_linking: dynamic
+    generate_options: qt_gui
+    hier_block_src_path: '.:'
+    id: simulador_doa
+    max_nouts: '0'
+    output_language: python
+    placement: (0,0)
+    qt_qss_theme: ''
+    realtime_scheduling: ''
+    run: 'True'
+    run_command: '{python} -u {filename}'
+    run_options: prompt
+    sizing_mode: fixed
+    thread_safe_setters: ''
+    title: Simulador DOA MUSIC
+    window_size: (1000,1000)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [24, 52.0]
+    rotation: 0
+    state: enabled
+
+blocks:
+- name: angulo_alvo
+  id: variable_qtgui_range
+  parameters:
+    comment: ''
+    gui_hint: ''
+    label: Real Angle of Target
+    min_len: '200'
+    orient: QtCore.Qt.Horizontal
+    rangeType: float
+    start: '-90'
+    step: '1'
+    stop: '90'
+    value: '20'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2048, 276.0]
+    rotation: 0
+    state: enabled
+- name: angulo_jam
+  id: variable_qtgui_range
+  parameters:
+    comment: ''
+    gui_hint: ''
+    label: Jamming Angle
+    min_len: '200'
+    orient: QtCore.Qt.Horizontal
+    rangeType: float
+    start: '-90'
+    step: '1'
+    stop: '90'
+    value: '20'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2048, 444.0]
+    rotation: 0
+    state: enabled
+- name: pitch
+  id: variable_qtgui_range
+  parameters:
+    comment: ''
+    gui_hint: ''
+    label: Pitch (Manual)
+    min_len: '200'
+    orient: QtCore.Qt.Horizontal
+    rangeType: float
+    start: '-90'
+    step: '1'
+    stop: '90'
+    value: '0'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1864, 372.0]
+    rotation: 0
+    state: enabled
+- name: roll
+  id: variable_qtgui_range
+  parameters:
+    comment: ''
+    gui_hint: ''
+    label: Roll (Manual)
+    min_len: '200'
+    orient: QtCore.Qt.Horizontal
+    rangeType: float
+    start: '-90'
+    step: '1'
+    stop: '90'
+    value: '0'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1864, 220.0]
+    rotation: 0
+    state: enabled
+- name: samp_rate
+  id: variable
+  parameters:
+    comment: ''
+    value: '32000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [240, 56.0]
+    rotation: 0
+    state: enabled
+- name: yaw
+  id: variable_qtgui_range
+  parameters:
+    comment: ''
+    gui_hint: ''
+    label: Yaw (Manual)
+    min_len: '200'
+    orient: QtCore.Qt.Horizontal
+    rangeType: float
+    start: '-90'
+    step: '1'
+    stop: '90'
+    value: '0'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1864, 524.0]
+    rotation: 0
+    state: enabled
+- name: analog_noise_source_x_0
+  id: analog_noise_source_x
+  parameters:
+    affinity: ''
+    alias: ''
+    amp: '0.1'
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    noise_type: analog.GR_GAUSSIAN
+    seed: '0'
+    type: complex
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [600, 428.0]
+    rotation: 0
+    state: enabled
+- name: analog_sig_source_x_0
+  id: analog_sig_source_x
+  parameters:
+    affinity: ''
+    alias: ''
+    amp: '1'
+    comment: ''
+    freq: '1000'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    offset: '0'
+    phase: '0'
+    samp_rate: samp_rate
+    showports: 'False'
+    type: complex
+    waveform: analog.GR_COS_WAVE
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [56, 188.0]
+    rotation: 0
+    state: enabled
+- name: analog_sig_source_x_0_0
+  id: analog_sig_source_x
+  parameters:
+    affinity: ''
+    alias: ''
+    amp: '1'
+    comment: ''
+    freq: '1500'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    offset: '0'
+    phase: '0'
+    samp_rate: samp_rate
+    showports: 'False'
+    type: complex
+    waveform: analog.GR_COS_WAVE
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [48, 588.0]
+    rotation: 0
+    state: enabled
+- name: blocks_add_xx_0
+  id: blocks_add_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_inputs: '3'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [976, 536.0]
+    rotation: 0
+    state: enabled
+- name: blocks_add_xx_0_0
+  id: blocks_add_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_inputs: '3'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [976, 424.0]
+    rotation: 0
+    state: enabled
+- name: blocks_add_xx_0_1
+  id: blocks_add_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_inputs: '3'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [976, 312.0]
+    rotation: 0
+    state: enabled
+- name: blocks_add_xx_0_2
+  id: blocks_add_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_inputs: '3'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [976, 200.0]
+    rotation: 0
+    state: enabled
+- name: blocks_multiply_const_vxx_0
+  id: blocks_multiply_const_vxx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: Antena 3
+    const: 0.9 * numpy.exp(1j * 0.05) * numpy.exp(-1j * 2 * numpy.pi * 0.5 * 1.5 *
+      numpy.sin(angulo_alvo * numpy.pi / 180))
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [552, 360.0]
+    rotation: 0
+    state: enabled
+- name: blocks_multiply_const_vxx_0_0
+  id: blocks_multiply_const_vxx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: Antena 0
+    const: 1.2*numpy.exp(1j * -0.2) * numpy.exp(-1j * 2 * numpy.pi * 0.5 * -1.5 *
+      numpy.sin(angulo_alvo * numpy.pi / 180))
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [552, 80.0]
+    rotation: 0
+    state: enabled
+- name: blocks_multiply_const_vxx_0_0_0
+  id: blocks_multiply_const_vxx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: Jammer 0
+    const: numpy.exp(-1j * 2 * numpy.pi * 0.5 * -1.5 * numpy.sin(angulo_jam * numpy.pi
+      / 180))
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [552, 544.0]
+    rotation: 0
+    state: enabled
+- name: blocks_multiply_const_vxx_0_1
+  id: blocks_multiply_const_vxx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: Antena 1
+    const: 0.8 * numpy.exp(1j * 0.15) * numpy.exp(-1j * 2 * numpy.pi * 0.5 * -0.5
+      * numpy.sin(angulo_alvo * numpy.pi / 180))
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [576, 184.0]
+    rotation: 0
+    state: enabled
+- name: blocks_multiply_const_vxx_0_1_0
+  id: blocks_multiply_const_vxx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: Jammer 1
+    const: numpy.exp(-1j * 2 * numpy.pi * 0.5 * -0.5 * numpy.sin(angulo_jam * numpy.pi
+      / 180))
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [552, 616.0]
+    rotation: 0
+    state: enabled
+- name: blocks_multiply_const_vxx_0_2
+  id: blocks_multiply_const_vxx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: Antena 2
+    const: 1.1 * numpy.exp(1j * -0.1) * numpy.exp(-1j * 2 * numpy.pi * 0.5 * 0.5 *
+      numpy.sin(angulo_alvo * numpy.pi / 180))
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [576, 264.0]
+    rotation: 0
+    state: enabled
+- name: blocks_multiply_const_vxx_0_2_0
+  id: blocks_multiply_const_vxx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: Jammer 2
+    const: numpy.exp(-1j * 2 * numpy.pi * 0.5 * 0.5 * numpy.sin(angulo_jam * numpy.pi
+      / 180))
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [552, 696.0]
+    rotation: 0
+    state: enabled
+- name: blocks_multiply_const_vxx_0_3
+  id: blocks_multiply_const_vxx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: Jammer 3
+    const: numpy.exp(-1j * 2 * numpy.pi * 0.5 * 1.5 * numpy.sin(angulo_jam * numpy.pi
+      / 180))
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [544, 784.0]
+    rotation: 0
+    state: enabled
+- name: blocks_throttle2_0
+  id: blocks_throttle2
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    ignoretag: 'True'
+    limit: auto
+    maximum: '0.1'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    samples_per_second: samp_rate
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [312, 224.0]
+    rotation: 0
+    state: enabled
+- name: blocks_throttle2_0_0
+  id: blocks_throttle2
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    ignoretag: 'True'
+    limit: auto
+    maximum: '0.1'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    samples_per_second: samp_rate
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [304, 624.0]
+    rotation: 0
+    state: enabled
+- name: epy_block_1
+  id: epy_block
+  parameters:
+    _source_code: "import numpy as np\nfrom gnuradio import gr\n\nclass blk(gr.sync_block):\n\
+      \    def __init__(self, num_antennas=4, roll=0.0, pitch=0.0, yaw=0.0):\n   \
+      \     gr.sync_block.__init__(\n            self,\n            name='CubeSat\
+      \ EW & Nav Payload',\n            in_sig=[np.complex64] * num_antennas,\n  \
+      \          out_sig=[(np.float32, 180), (np.float32, 180)]\n        )\n     \
+      \   self.num_antennas = num_antennas\n        self.angles = np.arange(-90, 90,\
+      \ 1)\n        \n        self.roll = roll\n        self.pitch = pitch\n     \
+      \   self.yaw = yaw\n        \n        self.ganhos_reais = np.array([1.2, 0.8,\
+      \ 1.1, 0.9])\n        self.fases_reais = np.array([-0.2, 0.15, -0.1, 0.05])\n\
+      \        \n        angulos_calib = np.arange(-30, 30, 1)\n        A_s = np.zeros((num_antennas,\
+      \ len(angulos_calib)), dtype=complex)\n        H_s = np.zeros((num_antennas,\
+      \ len(angulos_calib)), dtype=complex)\n        self.pos = np.arange(num_antennas)\
+      \ - (num_antennas - 1) / 2.0\n        \n        for i, theta in enumerate(angulos_calib):\n\
+      \            a_ideal = np.exp(-1j * 2 * np.pi * 0.5 * self.pos * np.sin(np.radians(theta)))\n\
+      \            A_s[:, i] = a_ideal\n            H_s[:, i] = (self.ganhos_reais\
+      \ * np.exp(1j * self.fases_reais)) * a_ideal\n            \n        self.K =\
+      \ A_s @ H_s.conj().T @ np.linalg.pinv(H_s @ H_s.conj().T)\n\n    def set_roll(self,\
+      \ roll):\n        self.roll = roll\n    def set_pitch(self, pitch):\n      \
+      \  self.pitch = pitch\n    def set_yaw(self, yaw):\n        self.yaw = yaw\n\
+      \n    def work(self, input_items, output_items):\n        Y_sujo = np.vstack(input_items)\n\
+      \        if Y_sujo.shape[1] == 0: return 0\n\n        Y_limpo = self.K @ Y_sujo\n\
+      \        Ryy = (Y_limpo @ Y_limpo.conj().T) / Y_sujo.shape[1]\n        U, S,\
+      \ Vh = np.linalg.svd(Ryy)\n        Un = U[:, 1:]\n\n        r, p, y = np.radians(self.roll),\
+      \ np.radians(self.pitch), np.radians(self.yaw)\n\n        Omega_N = np.array([[np.cos(r),\
+      \ 0, np.sin(r)], [0, 1, 0], [-np.sin(r), 0, np.cos(r)]])\n        Omega_E =\
+      \ np.array([[1, 0, 0], [0, np.cos(p), -np.sin(p)], [0, np.sin(p), np.cos(p)]])\n\
+      \        Omega_U = np.array([[np.cos(y), -np.sin(y), 0], [np.sin(y), np.cos(y),\
+      \ 0], [0, 0, 1]])\n        Omega = Omega_N @ Omega_E @ Omega_U\n\n        P_music\
+      \ = np.zeros(180)\n        \n        for i, theta in enumerate(self.angles):\n\
+      \            d_true = np.array([[np.sin(np.radians(theta))], [np.cos(np.radians(theta))],\
+      \ [0]])\n            d_sat = Omega @ d_true\n            proj_x = d_sat[0, 0]\
+      \ \n            \n            a_theta = np.exp(-1j * 2 * np.pi * 0.5 * self.pos\
+      \ * proj_x).reshape(-1, 1)\n            denom = np.abs(a_theta.conj().T @ (Un\
+      \ @ Un.conj().T) @ a_theta)\n            P_music[i] = 1.0 / (denom[0, 0] + 1e-12)\n\
+      \n        P_music_dB = 10 * np.log10(P_music / np.max(P_music))\n        \n\
+      \        idx_alvo = np.argmax(P_music_dB)\n        d_alvo_true = np.array([[np.sin(np.radians(self.angles[idx_alvo]))],\
+      \ [np.cos(np.radians(self.angles[idx_alvo]))], [0]])\n        proj_x_alvo =\
+      \ (Omega @ d_alvo_true)[0, 0]\n        a_alvo = np.exp(-1j * 2 * np.pi * 0.5\
+      \ * self.pos * proj_x_alvo).reshape(-1, 1)\n        \n        sigma_n = np.mean(S[1:])\
+      \ if len(S) > 1 else 1e-3\n        Ryy_inv = np.linalg.pinv(Ryy + (3 * sigma_n)\
+      \ * np.eye(self.num_antennas))\n        w = (Ryy_inv @ a_alvo) / (a_alvo.conj().T\
+      \ @ Ryy_inv @ a_alvo)\n        \n        P_mvdr = np.zeros(180)\n        for\
+      \ i, theta in enumerate(self.angles):\n            d_scan_true = np.array([[np.sin(np.radians(theta))],\
+      \ [np.cos(np.radians(theta))], [0]])\n            proj_x_scan = (Omega @ d_scan_true)[0,\
+      \ 0]\n            a_theta = np.exp(-1j * 2 * np.pi * 0.5 * self.pos * proj_x_scan).reshape(-1,\
+      \ 1)\n            P_mvdr[i] = np.abs(w.conj().T @ a_theta) ** 2\n\n        P_mvdr_dB\
+      \ = 10 * np.log10(P_mvdr / np.max(P_mvdr))\n\n        output_items[0][:] = P_music_dB\n\
+      \        output_items[1][:] = P_mvdr_dB\n\n        return len(output_items[0])\n"
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_antennas: '4'
+    pitch: pitch
+    roll: roll
+    yaw: yaw
+  states:
+    _io_cache: ('CubeSat EW & Nav Payload', 'blk', [('num_antennas', '4'), ('roll',
+      '0.0'), ('pitch', '0.0'), ('yaw', '0.0')], [('0', 'complex', 1), ('1', 'complex',
+      1), ('2', 'complex', 1), ('3', 'complex', 1)], [('0', 'float', 180), ('1', 'float',
+      180)], '', ['num_antennas', 'pitch', 'roll', 'yaw'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1208, 368.0]
+    rotation: 0
+    state: enabled
+- name: import_0
+  id: import
+  parameters:
+    alias: ''
+    comment: ''
+    imports: import numpy
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2288, 400.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_vector_sink_f_0
+  id: qtgui_vector_sink_f
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'False'
+    average: '1.0'
+    color1: '"blue"'
+    color10: '"dark blue"'
+    color2: '"red"'
+    color3: '"green"'
+    color4: '"black"'
+    color5: '"cyan"'
+    color6: '"magenta"'
+    color7: '"yellow"'
+    color8: '"dark red"'
+    color9: '"dark green"'
+    comment: ''
+    grid: 'True'
+    gui_hint: ''
+    label1: ''
+    label10: ''
+    label2: ''
+    label3: ''
+    label4: ''
+    label5: ''
+    label6: ''
+    label7: ''
+    label8: ''
+    label9: ''
+    legend: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    name: MUSIC (Direction of Arrival)
+    nconnections: '1'
+    ref_level: '0'
+    showports: 'False'
+    update_time: '0.01'
+    vlen: '180'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    x_axis_label: "Angle of Arrival [\xBA]"
+    x_start: '-90'
+    x_step: '1.0'
+    x_units: '""'
+    y_axis_label: Spectral Density [dB]
+    y_units: '""'
+    ymax: '10'
+    ymin: '-140'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1616, 224.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_vector_sink_f_1
+  id: qtgui_vector_sink_f
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'False'
+    average: '0.05'
+    color1: '"blue"'
+    color10: '"dark blue"'
+    color2: '"red"'
+    color3: '"green"'
+    color4: '"black"'
+    color5: '"cyan"'
+    color6: '"magenta"'
+    color7: '"yellow"'
+    color8: '"dark red"'
+    color9: '"dark green"'
+    comment: ''
+    grid: 'True'
+    gui_hint: ''
+    label1: ''
+    label10: ''
+    label2: ''
+    label3: ''
+    label4: ''
+    label5: ''
+    label6: ''
+    label7: ''
+    label8: ''
+    label9: ''
+    legend: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    name: Adaptative Diagram Patter Radiation (MVDR)
+    nconnections: '1'
+    ref_level: '0'
+    showports: 'False'
+    update_time: '0.05'
+    vlen: '180'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    x_axis_label: "Angular Scanning Direction [\xBA]"
+    x_start: '-90'
+    x_step: '1.0'
+    x_units: '""'
+    y_axis_label: Beam Normalizad Gain [dB]
+    y_units: '""'
+    ymax: '5'
+    ymin: '-40'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1616, 480.0]
+    rotation: 0
+    state: enabled
+- name: xmlrpc_server_0
+  id: xmlrpc_server
+  parameters:
+    addr: localhost
+    alias: ''
+    comment: ''
+    port: '8080'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [72, 376.0]
+    rotation: 0
+    state: enabled
+
+connections:
+- [analog_noise_source_x_0, '0', blocks_add_xx_0, '1']
+- [analog_noise_source_x_0, '0', blocks_add_xx_0_0, '1']
+- [analog_noise_source_x_0, '0', blocks_add_xx_0_1, '1']
+- [analog_noise_source_x_0, '0', blocks_add_xx_0_2, '1']
+- [analog_sig_source_x_0, '0', blocks_throttle2_0, '0']
+- [analog_sig_source_x_0_0, '0', blocks_throttle2_0_0, '0']
+- [blocks_add_xx_0, '0', epy_block_1, '3']
+- [blocks_add_xx_0_0, '0', epy_block_1, '2']
+- [blocks_add_xx_0_1, '0', epy_block_1, '1']
+- [blocks_add_xx_0_2, '0', epy_block_1, '0']
+- [blocks_multiply_const_vxx_0, '0', blocks_add_xx_0, '0']
+- [blocks_multiply_const_vxx_0_0, '0', blocks_add_xx_0_2, '0']
+- [blocks_multiply_const_vxx_0_0_0, '0', blocks_add_xx_0_2, '2']
+- [blocks_multiply_const_vxx_0_1, '0', blocks_add_xx_0_1, '0']
+- [blocks_multiply_const_vxx_0_1_0, '0', blocks_add_xx_0_1, '2']
+- [blocks_multiply_const_vxx_0_2, '0', blocks_add_xx_0_0, '0']
+- [blocks_multiply_const_vxx_0_2_0, '0', blocks_add_xx_0_0, '2']
+- [blocks_multiply_const_vxx_0_3, '0', blocks_add_xx_0, '2']
+- [blocks_throttle2_0, '0', blocks_multiply_const_vxx_0, '0']
+- [blocks_throttle2_0, '0', blocks_multiply_const_vxx_0_0, '0']
+- [blocks_throttle2_0, '0', blocks_multiply_const_vxx_0_1, '0']
+- [blocks_throttle2_0, '0', blocks_multiply_const_vxx_0_2, '0']
+- [blocks_throttle2_0_0, '0', blocks_multiply_const_vxx_0_0_0, '0']
+- [blocks_throttle2_0_0, '0', blocks_multiply_const_vxx_0_1_0, '0']
+- [blocks_throttle2_0_0, '0', blocks_multiply_const_vxx_0_2_0, '0']
+- [blocks_throttle2_0_0, '0', blocks_multiply_const_vxx_0_3, '0']
+- [epy_block_1, '0', qtgui_vector_sink_f_0, '0']
+- [epy_block_1, '1', qtgui_vector_sink_f_1, '0']
+
+metadata:
+  file_format: 1
+  grc_version: 3.10.12.0
